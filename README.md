@@ -40,7 +40,7 @@ campus-venue/
 
 | 姓名 | 学号 | 负责模块 | 主要文件/目录 |
 | --- | --- | --- | --- |
-| 【请填写姓名】 | 【请填写学号】 | 全部（独立完成） | `backend/`、`frontend/`、`docs/`、`README.md` |
+| 范嘉轩 | 23219111336 | 全部（独立完成） | `backend/`、`frontend/`、`docs/`、`README.md` |
 
 ## 3. 技术栈
 
@@ -364,5 +364,3 @@ npm run dev
 | 3 | RBAC 权限 | 设计 5 表 RBAC，权限编码为“模块:操作”，`@PreAuthorize` 接口鉴权，每次请求从数据库加载角色与权限，修改后即时生效，提供 `/api/auth/me` | 生成权限查询 Mapper XML、角色服务与控制器；人工去掉权限缓存、补充内置管理员保护与角色变更事务 |
 | 4 | 预约状态机与冲突检测 | 实现 5 种状态及合法流转表，非法转移返回 409 并写入 `reservation_status_log`；用 `start_time < #{endTime} AND end_time > #{startTime}` 检测冲突，审批前再次检测 | 生成 `ReservationStatus`、`ReservationServiceImpl`、`ReservationMapper.xml`；人工补充数据归属校验、场地行锁、数据归属分页与取消时间限制 |
 | 5 | 前端页面 | 用 Vue 3、Vite、Element Plus、Pinia、Axios 实现登录注册、场地浏览、我的预约、预约审批、场地管理、用户管理与角色管理页面，Axios 拦截器附加 Token 并处理 401 | 生成页面骨架与路由；人工调整路由守卫、`v-perm` 按钮权限指令、表单校验规则与错误提示 |
-
-> 提交说明：请把仓库推送到 GitHub / GitLab 并添加任课教师与助教为协作者（仓库 Settings → Collaborators）；本 README 第 2 节的姓名、学号请在提交前填写完整。
