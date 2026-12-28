@@ -1,0 +1,122 @@
+html, body, #app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  background: #f5f7fa;
+}
+
+.page-card {
+  margin-bottom: 16px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.toolbar .el-input,
+.toolbar .el-select {
+  width: 200px;
+}
+
+.pager {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.login-page {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1f3a5f 0%, #3a6ea5 100%);
+}
+
+.login-card {
+  width: 440px;
+}
+
+.login-card .title {
+  text-align: center;
+  margin: 4px 0 18px;
+  font-size: 20px;
+  color: #1f2d3d;
+}
+
+.login-card .tips {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #909399;
+  line-height: 1.7;
+}
+
+.login-card .back {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.layout {
+  height: 100%;
+}
+
+.aside {
+  background: #1f2d3d;
+  min-height: 100%;
+}
+
+.aside .logo {
+  height: 60px;
+  line-height: 60px;
+  text-align: center;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.aside .el-menu {
+  border-right: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-bottom: 1px solid #e6e8eb;
+}
+
+.header .crumb {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2d3d;
+}
+
+.header .user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #606266;
+}
+
+.main {
+  padding: 16px;
+  background: #f5f7fa;
+}
+
+.stat-card {
+  text-align: center;
+}
+
+.stat-card .num {
+  font-size: 26px;
+  font-weight: 700;
+  color: #409eff;
+  margin-top: 6px;
+}
