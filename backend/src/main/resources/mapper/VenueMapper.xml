@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.venue.mapper.VenueMapper">
+
+    <sql id="voColumns">
+        v.id, v.category_id, v.name, v.code, v.capacity, v.location, v.description,
+        v.status, v.created_at, v.updated_at,
+        (SELECT c.name FROM venue_category c WHERE c.id = v.category_id) AS category_name
+    </sql>
+
+    <!-- 分页查询场地：条件由 LambdaQueryWrapper 生成，外层仅关联 venue 一张表，展示字段用相关子查询获取 -->
+    <select id="selectPageVO" resultType="com.campus.venue.vo.VenueVO">
+        SELECT <include refid="voColumns"/>
+        FROM venue v
+        ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectVOById" resultType="com.campus.venue.vo.VenueVO">
+        SELECT <include refid="voColumns"/>
+        FROM venue v
+        WHERE v.id = #{id}
+    </select>
+</mapper>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.venue.mapper.ReservationMapper">
+
+    <sql id="voColumns">
+        r.id, r.reservation_no, r.venue_id, r.user_id, r.title, r.purpose,
+        r.start_time, r.end_time, r.status, r.reviewer_id, r.review_remark,
+        r.created_at, r.updated_at,
+        (SELECT v.name FROM venue v WHERE v.id = r.venue_id) AS venue_name,
+        (SELECT v.location FROM venue v WHERE v.id = r.venue_id) AS venue_location,
+        (SELECT u.real_name FROM sys_user u WHERE u.id = r.user_id) AS applicant_name,
+        (SELECT u.real_name FROM sys_user u WHERE u.id = r.reviewer_id) AS reviewer_name
+    </sql>
+
+    <!-- 分页查询预约（带场地名称、申请人姓名等展示字段），筛选条件由服务层的 LambdaQueryWrapper 生成 -->
+    <select id="selectPageVO" resultType="com.campus.venue.vo.ReservationVO">
+        SELECT <include refid="voColumns"/>
+        FROM reservation r
+        ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectVOById" resultType="com.campus.venue.vo.ReservationVO">
+        SELECT <include refid="voColumns"/>
+        FROM reservation r
+        WHERE r.id = #{id}
+    </select>
+
+    <!-- 统计与给定时间段重叠的有效预约数量：半开区间 [start, end)，相邻时段不算冲突 -->
+    <select id="countConflicts" resultType="long">
+        SELECT COUNT(*) FROM reservation
+        WHERE venue_id = #{venueId}
+          AND status IN ('PENDING', 'APPROVED')
+          AND start_time &lt; #{endTime}
+          AND end_time &gt; #{startTime}
+        <if test="excludeId != null">
+          AND id &lt;&gt; #{excludeId}
+        </if>
+    </select>
+
+    <select id="selectRecent" resultType="com.campus.venue.vo.ReservationVO">
+        SELECT <include refid="voColumns"/>
+        FROM reservation r
+        ORDER BY r.created_at DESC, r.id DESC
+        LIMIT #{limit}
+    </select>
+
+    <!-- 各场地预约数量统计（用于统计概览中的场地使用情况） -->
+    <select id="selectVenueUsage" resultType="com.campus.venue.vo.VenueUsageVO">
+        SELECT v.id AS venue_id,
+               v.name AS venue_name,
+               COUNT(r.id) AS total_count,
+               COUNT(CASE WHEN r.status IN ('APPROVED', 'COMPLETED') THEN 1 END) AS approved_count
+        FROM venue v
+        LEFT JOIN reservation r ON r.venue_id = v.id
+        GROUP BY v.id, v.name
+        ORDER BY total_count DESC, v.id ASC
+    </select>
+
+    <select id="countByStatus" resultType="com.campus.venue.vo.StatusCountVO">
+        SELECT status, COUNT(*) AS count
+        FROM reservation
+        GROUP BY status
+    </select>
+</mapper>
